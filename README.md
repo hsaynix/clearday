@@ -1,86 +1,187 @@
 # Clearday
 
-A responsive task and project workspace with a public product landing page, Google-only authentication, and coordinated light/dark themes.
+**Clearday** is a modern, responsive task and project management workspace featuring tasks, projects, Kanban boards, calendar views, productivity analytics, and a polished public landing page.
 
-## Run locally
+It supports Google-only authentication, Arabic and RTL layouts, and a Progressive Web App (PWA) experience.
 
-1. Install Node.js 20 or newer.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env` and enter your Supabase project URL and anon/publishable key (`.env` is git-ignored; never commit real keys).
-4. In Supabase Authentication → Providers, enable **Google** and complete the Google OAuth client configuration.
-5. In Supabase Authentication → URL Configuration, add your local and production site URLs to the allowed redirect URLs. The OAuth redirect target is the current site origin; Supabase handles the provider callback.
-6. Run `npm run dev` and open the Vite URL.
-7. Run `npm run lint` to check code quality and `npm run build` to create the production build in `dist/`.
+## Features
 
-## Supabase requirements
+- **Task Management:** Create, organize, complete, and track tasks.
+- **Project Management:** Manage projects and organize related tasks.
+- **Kanban Board:** Visualize tasks across workflow stages with drag and drop.
+- **Calendar:** Schedule and manage tasks by date.
+- **Today Dashboard:** View overdue and upcoming tasks, track daily progress, and prioritize work.
+- **Focus Timer:** Pomodoro-style 25/5 focus sessions linked to tasks.
+- **Command Palette:** Quickly access features using keyboard shortcuts.
+- **Analytics:** Track productivity, completion statistics, and activity streaks.
+- **Saved Views:** Save custom task filters in your browser.
+- **Data Export:** Export tasks and data in CSV and JSON formats.
+- **Undo Actions:** Undo supported task operations.
+- **Authentication:** Google OAuth through Supabase.
+- **Themes:** Light and dark modes.
+- **Arabic & RTL:** Support for Arabic interfaces and right-to-left layouts.
+- **PWA:** Installable application with an offline app shell.
+- **Responsive Design:** Optimized for desktop, tablet, and mobile devices.
 
-The app expects the existing `tasks`, `projects`, and `activity_logs` tables and the `task-attachments` Storage bucket. Keep Row Level Security enabled and ensure policies restrict records and storage paths to the authenticated owner. New accounts and returning users both enter through **Continue with Google**. Email/password registration and login are not exposed or used by the app.
+## Tech Stack
 
-Profile name and avatar URL are stored in Supabase Auth user metadata. Profile photo upload is not included; paste an image URL instead. Password changes are not applicable to Google-only sign-in; users manage their Google account credentials with Google.
+- React
+- Vite
+- JavaScript
+- CSS
+- Supabase Authentication
+- Supabase Database
+- Supabase Storage
+- Motion
+- Lenis
 
-## Public landing page
+## Run Locally
 
-- Product introduction and dashboard preview.
-- Feature overview for tasks, projects, calendar, progress, recurring work, and themes.
-- Calls to action use Google OAuth only.
-- Responsive navigation and layout.
-- Theme switcher supports light and dark appearance and remembers the selected theme in local storage.
+### Requirements
 
-## App features
+- Node.js 20 or newer
+- npm
+- A Supabase project
+- A Google OAuth client configured for Supabase
 
-- Task and project management, calendar task details, and dashboard.
-- Account profile settings, custom confirmation dialogs, and toast feedback.
-- Light/dark theme support across the application.
+### Installation
 
-## Important
+1. Clone the repository:
 
-This update does not create or modify your Supabase database schema, OAuth provider credentials, or Storage policies. Configure Google OAuth and verify your Supabase tables and policies before deployment.
+   ```bash
+   git clone https://github.com/hsaynix/clearday.git
+   cd clearday
+   ```
 
-## Changelog (v1.1.0)
+2. Install dependencies:
 
-- Fixed `package.json`/lockfile mismatch that blocked `npm install`; added missing ESLint packages and a `lint` script; removed unused `motion` import.
-- Removed dead code and the unused password-change flow (sign-in is Google-only).
-- Recurring tasks now appear immediately after completing the previous one.
-- Dialogs close with Escape; added aria labels/current-page markers; clearer activity log entries for deletions.
-- Supabase client now fails with a clear message when env vars are missing.
-- Removed unused Vite/React template assets.
+   ```bash
+   npm install
+   ```
 
-## Changelog (v1.2.0)
+3. Copy `.env.example` to `.env`.
 
-- New theme layer (`src/theme.css`): indigo-violet palette, gradient accents, refined cards, sidebar, tables, kanban, calendar, modals and landing page, light and dark.
-- New SVG illustrations (`src/components/Illustrations.jsx`) for empty states and the dashboard banner.
-- New brand favicon, web manifest and social preview image in `public/`.
-- Responsive layout improvements (stats grid, two-column dashboard, scrollable kanban, mobile banner).
-- Mobile navigation: hamburger button opens a slide-in sidebar drawer (backdrop, Escape and tap-outside to close, auto-close on navigation); landing page gets its own mobile menu.
-- Fixed main content sliding under the sidebar (offset now driven by a --sb-w token) and improved phone layouts for forms, tasks, calendar, modals and toasts.
+4. Configure your Supabase environment variables:
 
-## Changelog (v2.0.0)
+   ```env
+   VITE_SUPABASE_URL=your_supabase_project_url
+   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+   ```
 
-- Light theme only (dark mode and theme toggles removed).
-- New premium landing page (`src/components/Landing.jsx`, `landing.css`): animated hero with 3D-tilt product mockup, bento features with cursor spotlight, animated counters, interactive List/Board/Calendar showcase, scroll-linked steps, FAQ accordion, final CTA and footer.
-- Animation stack: [Motion](https://motion.dev) (`motion/react`) for scroll, spring, layout and presence animations; [Lenis](https://lenis.darkroom.engineering) for smooth scrolling; CSS for the marquee. All motion respects `prefers-reduced-motion`.
+   Never commit real credentials or secrets.
 
-## Publish checklist
+5. Start the development server:
 
-1. Replace `https://your-domain.com` with your real domain in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
-2. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as environment variables in your host (Vercel/Netlify), then deploy (`vercel.json`, `netlify.toml` and `public/_redirects` are included; build command `npm run build`, output `dist`).
-3. In Supabase → Authentication → URL Configuration, add your production URL to the Site URL and redirect URLs.
-4. In Google Cloud OAuth credentials, make sure the Supabase callback URL is an authorized redirect URI.
-5. Confirm Row Level Security policies on `tasks`, `projects`, `activity_logs` and the `task-attachments` bucket.
+   ```bash
+   npm run dev
+   ```
 
-## Changelog (v3.0.0, Clearday)
+6. Open the local Vite URL displayed in your terminal.
 
-- Rebrand to Clearday (logo, purple palette, serif headings).
-- New **Today** page (overdue + due today by priority, progress ring, one-click complete, Focus button).
-- **Command palette** (Ctrl/Cmd+K) and shortcuts: `N` new task, `/` search, `T` Today, `F` focus timer, `?` help.
-- **Focus timer** (25/5 Pomodoro) linked to a task, session count, browser notification at the end.
-- **Undo** after completing, deleting or moving a task.
-- **Drag & drop** tasks between days in the calendar (Kanban already supported it).
-- **Tags filter**, **saved views** (stored in the browser) and **CSV/JSON export**.
-- **Arabic + RTL** (navigation, Today, timer, palette, onboarding), **dark mode**, **onboarding** for new users.
-- **Streak** and weekly completion chart in Analytics.
-- **PWA**: installable, offline app shell (`public/sw.js`).
-- Pricing section, Privacy (`/privacy`) and Terms (`/terms`) pages. Edit the contact email in `src/components/Legal.jsx`.
-- Code-splitting: landing page and legal pages load on demand.
+### Available Scripts
 
-Not included (needs a backend): email reminders, weekly email summary, shared projects/comments, public read-only links.
+```bash
+npm run dev
+npm run lint
+npm run build
+```
+
+- `npm run dev`: Start the development server.
+- `npm run lint`: Run code quality checks.
+- `npm run build`: Generate the production build in `dist/`.
+
+## Supabase Configuration
+
+Clearday expects the following existing resources:
+
+- `tasks` table
+- `projects` table
+- `activity_logs` table
+- `task-attachments` Storage bucket
+
+Keep Row Level Security (RLS) enabled. Configure database policies to restrict access to authenticated users and their own records.
+
+### Google Authentication
+
+1. Open Supabase Authentication.
+2. Enable the Google provider.
+3. Configure your Google OAuth client credentials.
+4. Configure the Supabase callback URL in Google Cloud.
+5. Add your local and production URLs to Supabase Authentication URL Configuration.
+
+Clearday uses Google authentication for both new and returning users. Email/password authentication is not exposed by the application.
+
+Profile names and avatar URLs are stored in Supabase Auth user metadata.
+
+## Deployment
+
+Clearday can be deployed using platforms such as Vercel or Netlify.
+
+1. Connect your GitHub repository.
+2. Set the build command to `npm run build`.
+3. Set the output directory to `dist`.
+4. Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in your hosting environment.
+5. Configure your production domain in Supabase Authentication.
+6. Verify Google OAuth redirect URLs and database security policies.
+
+The repository includes deployment configuration files such as `vercel.json`, `netlify.toml`, and `public/_redirects`.
+
+Before deployment, replace `https://your-domain.com` with your actual domain in `index.html`, `public/robots.txt`, and `public/sitemap.xml`.
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| Ctrl/Cmd + K | Open command palette |
+| N | Create a new task |
+| / | Search |
+| T | Open Today |
+| F | Start focus timer |
+| ? | Show keyboard shortcuts |
+
+## Changelog
+
+### v3.0.0 — Clearday
+
+- Rebranded the application to Clearday.
+- Introduced a new premium landing page.
+- Added Today dashboard with overdue tasks and daily progress.
+- Added command palette and keyboard shortcuts.
+- Added Pomodoro focus timer.
+- Added undo functionality for supported task actions.
+- Added calendar drag-and-drop functionality.
+- Added tags filtering and saved views.
+- Added CSV and JSON export.
+- Added Arabic language and RTL support.
+- Added dark mode and onboarding.
+- Added productivity streaks and weekly analytics.
+- Added Progressive Web App support.
+- Added pricing, Privacy, and Terms pages.
+- Added code splitting for landing and legal pages.
+
+### v2.0.0
+
+- Introduced a redesigned premium landing page.
+- Added animated product previews and interactive feature sections.
+- Integrated Motion and Lenis for animations and smooth scrolling.
+- Improved accessibility and reduced-motion support.
+
+### v1.2.0
+
+- Introduced a new visual theme and refined interface.
+- Added SVG illustrations and brand assets.
+- Improved responsive layouts and mobile navigation.
+- Improved dashboard, calendar, forms, and modal layouts.
+
+### v1.1.0
+
+- Fixed package and lockfile dependency issues.
+- Added missing ESLint dependencies and lint script.
+- Removed unused code and the password-change flow.
+- Improved recurring tasks, dialogs, accessibility, and activity logs.
+- Improved Supabase environment variable validation.
+- Removed unused template assets.
+
+## Roadmap
+
+Features that may be added in
